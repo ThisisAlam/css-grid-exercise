@@ -5,7 +5,7 @@ html, body {
 }
 
 body {
-    margin: 1em;
+    /* margin: 1em; */
 }
 .technology{
     grid-area: tech;
@@ -23,14 +23,44 @@ body {
     grid-area: heal;
 }
 
+body {
+    display: grid;
+    gap: 1em;
+    grid-template-columns: 1em 1fr 1em;
+    grid-template-areas: 
+        ". .... ."
+        ". head ."
+        ". main ."
+        ". foot ."
+        ". .... ."; 
+}
+main {
+    grid-area: main;
+}
+.site-header {
+    grid-area: head;
+    text-align: center;
+}
+
+footer {
+    grid-area: foot;
+    text-align: center;
+}
+
 /* =================
-    Layout
+    Main Element Layout 
    ================= */
    
 main {
     display: grid;
     grid-template-columns: 1fr;
     gap: 1em;
+    grid-template-areas: 
+        "tech"
+        "envi"
+        "nasa"
+        "phys"
+        "heal";
 }
 @media (min-width:500px) {
     main{
@@ -47,7 +77,7 @@ main {
 @media (min-width:870px) {
     main{
         /* grid-template: repeat(6, 1fr) / repeat(12, 1fr);         */
-        grid-template-columns: repeat(12, 1fr);
+        grid-template-columns: repeat(9, 1fr) repeat(3, minmax(70px, 1fr));
         grid-template-areas: 
         "tech tech tech tech tech tech envi envi envi nasa nasa nasa"
         "phys phys phys heal heal heal heal heal heal nasa nasa nasa"
