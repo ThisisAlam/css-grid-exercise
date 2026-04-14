@@ -4,10 +4,71 @@ html, body {
     font-family: 'Manrope', sans-serif;
 }
 
+body {
+    margin: 1em;
+}
+
+/* =================
+    Layout
+   ================= */
+   
+main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1em;
+}
+@media (min-width:500px) {
+    main{
+        grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;        
+    }
+    .technology{
+        grid-column: span 6;
+    }
+    .environment{
+        grid-column: span 3;
+    }
+    .nasa{
+        grid-row: span 2;
+        grid-column: span 3;
+    }
+    .physics{
+        grid-column: span 3;
+    }
+    .health{
+        grid-column: span 6;
+    }
+}
+
+@media (min-width:870px) {
+    main{
+        grid-template: repeat(6, 1fr) / repeat(12, 1fr);        
+    }
+    .technology{
+        grid-column: 1/7;
+        grid-row: 1/4;
+    }
+    .environment{
+        grid-column: 7/10;
+        grid-row: 1/4;
+    }
+    .nasa{
+        grid-column: 10/13;
+        grid-row: 1/7;
+    }
+    .physics{
+        grid-column: 1/4;
+        grid-row: 4/7;
+    }
+    .health{
+        grid-column: 4/10;
+        grid-row: 4/7;
+    }
+}
+
 /* =================
     Article Card 
    ================= */
-   
+
 a:hover, a:focus {
     filter: brightness(0.9);
 }
